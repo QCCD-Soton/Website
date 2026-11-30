@@ -240,22 +240,22 @@
     "title": "Electric Field Gradient Calculations for Ice VIII and IX Using Polarizable Embedding: A Comparative Study on Classical Computers and Quantum Simulators",
     "year": 2024,
     "doi": "10.1021/acs.jpca.4c02697",
-    "venue": "Journal of Physical Chemistry A",
+    "venue": "The Journal of Physical Chemistry A",
     "url": "https://doi.org/10.1021/acs.jpca.4c02697",
     "preprint": false,
     "authors": [
       "Dániel Nagy",
       "Peter Reinholdt",
-      "Phillip W K Jensen",
+      "Phillip W. K. Jensen",
       "Erik Rosendahl Kjellgren",
       "Karl Michael Ziems",
       "Aaron Fitzpatrick",
       "Stefan Knecht",
       "Jacob Kongsted",
       "Sonia Coriani",
-      "Stephan P A Sauer"
+      "Stephan P. A. Sauer"
     ],
-    "open_access_url": null
+    "open_access_url": "https://findresearcher.sdu.dk/ws/files/271721048/EFG_PE_article.pdf"
   },
   {
     "title": "Divergences in classical and quantum linear response and equation of motion formulations",
@@ -549,9 +549,9 @@
     "url": "https://doi.org/10.1088/1361-6455/ab8c21",
     "preprint": false,
     "authors": [
-      "F G Fröbel",
-      "K M Ziems",
-      "U Peschel",
+      "Friedrich Georg Fröbel",
+      "Karl Michael Ziems",
+      "Ulf Peschel",
       "S Gräfe",
       "Alexander Schubert"
     ],
