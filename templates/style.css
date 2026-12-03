@@ -45,7 +45,6 @@ body {
   min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
 }
 main { flex: 1 0 auto; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 /* "Skip to content": hidden above the page until a keyboard user presses Tab, then it drops into the top-left corner */
@@ -61,7 +60,7 @@ main:focus { outline: none; }
 
 /* Header */
 .site-header {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  position: sticky; top: 0; z-index: 20;
   background: var(--header-bg); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line-soft);
 }
@@ -299,7 +298,7 @@ section.block { padding-block: 96px; border-bottom: 1px solid var(--line-soft); 
   .cgrid { grid-template-columns: 42px minmax(0, 1fr); gap: 16px; }
   /* it sticks just under the header and reaches down to near the bottom of the screen. Until it gets there it reaches from
      wherever it is, so it grows as you scroll (--hdr and --grow come from site.js) */
-  .cside { top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 66px) + 12px); }
+  .cside { top: calc(var(--hdr, 66px) + 12px); }
   .cbox { padding: 6px; gap: 0; }
   .cbox .eyebrow, .cbox-list, .cbox-n { display: none; }
   .cbox-body { grid-template-columns: 30px; height: var(--grow, calc(100vh - 120px)); max-height: var(--fit, none); }
@@ -387,7 +386,7 @@ section.block { padding-block: 96px; border-bottom: 1px solid var(--line-soft); 
 .card.expanded .bio { overflow: visible; -webkit-mask-image: none; mask-image: none; }
 /* People sheet: on narrow screens a tapped card opens in front of the page (built by site.js) */
 .sheet-open { overflow: hidden; scrollbar-gutter: stable; }
-.sheet-wrap { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); perspective: 1400px; }
+.sheet-wrap { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px 16px max(16px, env(safe-area-inset-bottom, 0px)); perspective: 1400px; }
 .sheet-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--paper) 45%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .sheet { position: relative; width: min(100%, 440px); max-height: 100%; display: flex; transform-style: preserve-3d; }
 .sheet .flip { width: 100%; max-height: 100%; height: auto; transform-origin: center; transform-style: preserve-3d; transition: none; }
