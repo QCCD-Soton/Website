@@ -3,7 +3,10 @@
 Reads the ORCID iD of every current member from content/people/*.md, collects
 their works from the ORCID public API, fills in authors, journal and
 open-access links from OpenAlex, removes duplicates and writes the result
-newest first. Uses only the Python standard library.
+newest first. Only papers the group leader is an author of are kept, so a
+member's work from before they joined isn't listed, and arXiv preprints are
+left out (they are listed by hand in content/preprints.yml). Uses only the
+Python standard library.
 
 Run from the repository root:  python scripts/fetch_publications.py
 """
@@ -42,16 +45,48 @@ def front_matter_value(text, key):
     return value or None
 
 
-def current_orcids():
-    orcids = []
+def current_people():
+    """(name, ORCID iD, group) of every current member with an ORCID iD."""
+    people = []
     for path in sorted(PEOPLE_DIR.glob("*.md")):
         if path.name.startswith("example-"):
             continue  # the template to copy, not a person
         text = path.read_text(encoding="utf-8")
         orcid = front_matter_value(text, "orcid")
-        if orcid and front_matter_value(text, "group") != "alumni":
-            orcids.append(orcid)
-    return orcids
+        group = front_matter_value(text, "group")
+        if orcid and group != "alumni":
+            people.append((front_matter_value(text, "name") or "", orcid, group))
+    return people
+
+
+def name_parts(name):
+    """Lower-case words of a name without accents or titles: "Dr Karl-Michael Ziems" -> ["karl", "michael", "ziems"]."""
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    words = re.findall(r"[a-z]+", plain)
+    return [w for w in words if w not in ("dr", "prof", "professor")]
+
+
+def is_author(person, authors):
+    """True if the person is in the author list: same surname and same first initial."""
+    parts = name_parts(person)
+    if not parts:
+        return False
+    for author in authors:
+        words = name_parts(author)
+        if words and words[-1] == parts[-1] and words[0][0] == parts[0][0]:
+            return True
+    return False
+
+
+def title_key(title):
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())
+
+
+def is_preprint(work):
+    """arXiv and other preprints, which aren't listed with the published papers."""
+    return (work["preprint"]
+            or (work["doi"] or "").startswith("10.48550/")  # arXiv's own DOIs
+            or (work["venue"] or "").strip().lower() == "arxiv")
 
 
 def since_year():
@@ -153,14 +188,19 @@ def deduplicate(works):
 
 
 def main():
-    orcids = current_orcids()
-    if not orcids:
+    people = current_people()
+    if not people:
         print("No ORCID iDs found in content/people/. Nothing to fetch.")
         return
+    leads = [name for name, _, group in people if group == "lead"]
 
     works = []
-    for orcid in orcids:
-        works += orcid_works(orcid)
+    leads_works = set()  # DOIs and titles on the group leader's own ORCID record
+    for name, orcid, group in people:
+        found = orcid_works(orcid)
+        if group == "lead":
+            leads_works |= {w["doi"] for w in found if w["doi"]} | {title_key(w["title"]) for w in found if w["title"]}
+        works += found
         print(f"{orcid}: {len(works)} works so far")
 
     minimum = since_year()
@@ -169,6 +209,12 @@ def main():
     works = deduplicate(works)
     records = openalex_by_doi({w["doi"] for w in works if w["doi"]})
     works = [merge(w, records.get(w["doi"])) for w in works]
+
+    # Only the group's papers: the leader is an author (or it's on their ORCID record), and not a preprint.
+    # With no group leader in content/people/, every member's papers are kept.
+    works = [w for w in works if not is_preprint(w) and (
+        not leads or w["doi"] in leads_works or title_key(w["title"]) in leads_works
+        or any(is_author(lead, w["authors"]) for lead in leads))]
     works.sort(key=lambda w: (w["year"] or 0, w["title"]), reverse=True)
 
     for w in works:
