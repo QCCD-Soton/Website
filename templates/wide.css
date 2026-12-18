@@ -23,6 +23,7 @@
   [data-wide] .theme-index ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; }
   [data-wide] .choose { gap: 40px; }
   [data-wide] .roles { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+  [data-wide] .role-card + .role-card { padding-left: 28px; border-left: 1px solid color-mix(in srgb, var(--join-ink) 22%, transparent); border-top: 0; }
 }
 
 .wide-badge {
