@@ -5,8 +5,11 @@ their works from the ORCID public API, fills in authors, journal and
 open-access links from OpenAlex, removes duplicates and writes the result
 newest first. Only papers the group leader is an author of are kept, so a
 member's work from before they joined isn't listed, and arXiv preprints are
-left out (they are listed by hand in content/preprints.yml). Uses only the
-Python standard library.
+left out (they are listed by hand in content/preprints.yml). Works with no
+authors are left out too: ORCID never gives authors, so these are works with no
+DOI that OpenAlex knows, such as conference abstracts imported from Scopus,
+whose only link is a Scopus page that needs a login. Uses only the Python
+standard library.
 
 Run from the repository root:  python scripts/fetch_publications.py
 """
@@ -215,6 +218,14 @@ def main():
     works = [w for w in works if not is_preprint(w) and (
         not leads or w["doi"] in leads_works or title_key(w["title"]) in leads_works
         or any(is_author(lead, w["authors"]) for lead in leads))]
+
+    # No authors means OpenAlex had nothing for it (no DOI, or one it doesn't know yet), so there is
+    # nothing to show under the title and often no link that opens. A new paper whose DOI OpenAlex
+    # hasn't indexed yet is picked up by a later run.
+    for w in works:
+        if not w["authors"]:
+            print(f"Skipped, no authors: {w['title']} ({w['url'] or 'no link'})")
+    works = [w for w in works if w["authors"]]
     works.sort(key=lambda w: (w["year"] or 0, w["title"]), reverse=True)
 
     for w in works:
