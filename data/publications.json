@@ -285,12 +285,12 @@
     "title": "Attosecond ionization dynamics of modulated, few-cycle XUV pulses",
     "year": 2023,
     "doi": "10.1088/1361-6455/acc4fa",
-    "venue": "Journal of Physics B Atomic Molecular and Optical Physics",
+    "venue": "Journal of Physics B: Atomic, Molecular and Optical Physics",
     "url": "https://doi.org/10.1088/1361-6455/acc4fa",
     "preprint": false,
     "authors": [
       "Karl Michael Ziems",
-      "M. Wollenhaupt",
+      "Matthias Wollenhaupt",
       "Stefanie Gräfe",
       "Alexander Schubert"
     ],
@@ -374,7 +374,7 @@
     "title": "The impact of electron–electron correlation in ultrafast attosecond single ionization dynamics",
     "year": 2020,
     "doi": "10.1088/1361-6455/ab8c21",
-    "venue": "Journal of Physics B Atomic Molecular and Optical Physics",
+    "venue": "Journal of Physics B: Atomic, Molecular and Optical Physics",
     "url": "https://doi.org/10.1088/1361-6455/ab8c21",
     "preprint": false,
     "authors": [
@@ -395,7 +395,7 @@
     "preprint": false,
     "authors": [
       "Linda Zedler",
-      "Alexander K. Mengele",
+      "Alexander Klaus Mengele",
       "Karl Michael Ziems",
       "Ying Zhang",
       "Maria Wächtler",
